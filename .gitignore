@@ -1,0 +1,43 @@
+# Dependencies and package-manager caches
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+
+# Test and coverage output
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+
+# Build and temporary output
+dist/
+build/
+.cache/
+tmp/
+temp/
+*.tmp
+*.temp
+*.log
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local AI and workspace metadata
+.agents/
+.workbuddy/
+.codex/
+.openai/
