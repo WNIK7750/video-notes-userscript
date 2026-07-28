@@ -29,6 +29,12 @@ const runtimeLines = vm.runInNewContext(
   }
 );
 const exportRuntime = runtimeLines.join('\n');
+
+assert.match(exportRuntime, /function syncColumnHeight\(\)/, '导出页应同步左右栏高度');
+assert.match(exportRuntime, /new ResizeObserver\(syncColumnHeight\)/, '导出页应监听左栏尺寸变化');
+assert.match(exportRuntime, /matchMedia\("\(max-width:800px\)"\)/, '移动端应取消固定栏高');
+assert.match(source, /\.note-list\{[^}]*overflow-y:auto[^}]*scrollbar-gutter:stable/, '笔记列表应提供稳定滚动条');
+assert.match(source, /overscroll-behavior:contain/, '笔记滚动不应带动整个页面');
 assert.doesNotThrow(() => new vm.Script(exportRuntime), '导出页运行时代码应保持语法有效');
 assert.match(exportRuntime, /new window\.YT\.Player/, 'YouTube 导出应接入 IFrame Player API');
 assert.match(exportRuntime, /addEventListener\("timeupdate"/, '原生视频应同步播放进度');
