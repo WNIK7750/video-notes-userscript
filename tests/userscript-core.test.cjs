@@ -132,7 +132,7 @@ vm.runInContext(source, context, { filename: sourcePath });
 
 const api = window.__VIDEO_NOTES__.test;
 
-assert.equal(window.__VIDEO_NOTES__.version, '5.0.7');
+assert.equal(window.__VIDEO_NOTES__.version, '5.0.8');
 assert.match(source, /innerHTML\s*=\s*trustedHtml\(value\)/, '页面 HTML 写入应经过 Trusted Types 兼容层');
 assert.match(source, /insertAdjacentHTML\('beforeend',\s*trustedHtml\(value\)\)/, '追加 UI 应经过 Trusted Types 兼容层');
 assert.match(source, /selectBestVideo\(player \|\| document\)/, '正式平台应只在主播放器中选择视频');

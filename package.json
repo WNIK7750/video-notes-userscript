@@ -1,6 +1,6 @@
 {
   "name": "video-notes-userscript",
-  "version": "5.0.7",
+  "version": "5.0.8",
   "private": true,
   "description": "跨站视频时间戳笔记 userscript",
   "license": "MIT",

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         视频笔记 5
 // @namespace    video-notes-userscript
-// @version      5.0.7
+// @version      5.0.8
 // @description  中性轻量的视频时间戳笔记工具，支持动态视频、专注模式、搜索、HTML 导出与 JSON 备份
 // @author       Video Notes
 // @match        *://*/*
@@ -13,7 +13,7 @@
 
 (function() {
   'use strict';
-  var VERSION = '5.0.7';
+  var VERSION = '5.0.8';
   var PAGE_WINDOW = window;
   var INSTALL_MARKER = 'data-video-notes-installed';
   var ACTIVATE_EVENT = 'video-notes:activate';
