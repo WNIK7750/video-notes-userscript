@@ -35,6 +35,15 @@ assert.match(exportRuntime, /new ResizeObserver\(syncColumnHeight\)/, '导出页
 assert.match(exportRuntime, /matchMedia\("\(max-width:800px\)"\)/, '移动端应取消固定栏高');
 assert.match(source, /\.note-list\{[^}]*overflow-y:auto[^}]*scrollbar-gutter:stable/, '笔记列表应提供稳定滚动条');
 assert.match(source, /overscroll-behavior:contain/, '笔记滚动不应带动整个页面');
+assert.match(exportRuntime, /var collapsedNotes=Object\.create\(null\)/, '折叠状态应仅保存在当前页面内存');
+assert.match(exportRuntime, /function makeIconButton\(/, '导出页应统一创建图标按钮');
+assert.match(exportRuntime, /function toggleCard\(/, '导出页应支持单条笔记折叠');
+assert.match(exportRuntime, /function toggleAllCards\(/, '导出页应支持一键折叠');
+assert.match(exportRuntime, /aria-label/, '图标按钮应提供无障碍名称');
+assert.match(exportRuntime, /classList\.toggle\("is-collapsed"/, '折叠状态应通过语义类控制');
+assert.match(source, /id="collapseAllBtn"/, '全部笔记标题旁应提供一键折叠按钮');
+assert.match(source, /text-overflow:ellipsis/, '折叠后的笔记预览应限制为一行');
+assert.doesNotMatch(exportRuntime, /JSON\.stringify\(collapsedNotes\)/, '导出时不应持久化折叠状态');
 assert.doesNotThrow(() => new vm.Script(exportRuntime), '导出页运行时代码应保持语法有效');
 assert.match(exportRuntime, /new window\.YT\.Player/, 'YouTube 导出应接入 IFrame Player API');
 assert.match(exportRuntime, /addEventListener\("timeupdate"/, '原生视频应同步播放进度');
